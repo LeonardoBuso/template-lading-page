@@ -46,7 +46,7 @@ const SITE = {
     cep: "01000-000"
   },
   mapsLink: "https://www.google.com/maps/search/?api=1&query=Rua+das+Palmeiras+123+Sao+Paulo",
-  mapsEmbed: "<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0779130457104!2d-46.60034132391435!3d-23.565645061750942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59f9cdb6efcf%3A0xade5f131b3a5f800!2sPadaria%20Jupan!5e0!3m2!1spt-BR!2sbr!4v1796074687341!5m2!1spt-BR!2sbr",
+  mapsEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0779130457104!2d-46.60034132391435!3d-23.565645061750942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59f9cdb6efcf%3A0xade5f131b3a5f800!2sPadaria%20Jupan!5e0!3m2!1spt-BR!2sbr!4v1796074687341!5m2!1spt-BR!2sbr",
   horarios: [
     { dia: "Domingo", abre: "08:00", fecha: "13:00" },
     { dia: "Segunda", abre: "07:00", fecha: "19:00" },
