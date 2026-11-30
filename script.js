@@ -143,18 +143,19 @@
   }
 
   const heroMedia = $("#hero-media");
-  const heroBox = mediaBlock(heroMedia, SITE.fotoHero, "Fachada de " + SITE.nome, "aspect-[4/5] md:aspect-[4/4.6]", "Foto do estabelecimento", "");
+  const heroBox = mediaBlock(heroMedia, SITE.fotoHero, "Pães artesanais e croissants fresquinhos da " + SITE.nome, "aspect-[4/5] md:aspect-[4/4.6]", "Foto do estabelecimento", "");
   const heroImg = $("img", heroBox);
   if (heroImg) { heroImg.fetchPriority = "high"; heroImg.loading = "eager"; }
 
   const status = document.createElement("span");
   const aberto = isOpenNow();
-  status.className = "badge absolute left-4 top-4 " + (aberto ? "open" : "closed");
+  status.id = "hero-status";
+  status.className = "badge hero-status " + (aberto ? "open" : "closed");
   status.innerHTML = "<i></i>" + (aberto ? "Aberto agora" : "Fechado agora");
   heroMedia.appendChild(status);
 
   /* ---------- 7. Nossa história ---------- */
-  mediaBlock($("#historia-media"), SITE.fotoHistoria, "Equipe de " + SITE.nome, "aspect-[4/3]", "Foto do dono ou da equipe", SITE.legendaFoto);
+  mediaBlock($("#historia-media"), SITE.fotoHistoria, "Pão artesanal fresco sobre a bancada da " + SITE.nome, "aspect-[4/3]", "Foto do dono ou da equipe", SITE.legendaFoto);
   $("#historia-textos").innerHTML = SITE.historia.map((p) => "<p>" + esc(p) + "</p>").join("");
   $("#diferenciais").innerHTML = SITE.diferenciais
     .map((d) => '<li class="flex items-start gap-3 font-semibold"><span class="mt-0.5 grid place-items-center w-6 h-6 rounded-full bg-brand text-white flex-none p-1">' + ICONS.check + "</span>" + esc(d) + "</li>")
@@ -165,13 +166,13 @@
     .map((s) => {
       const msg = "Olá! Vi o site e quero saber mais sobre: " + s.nome + ".";
       return (
-        '<article class="bg-white rounded-3xl p-6 border border-black/5 flex flex-col">' +
-        '<div class="text-4xl" aria-hidden="true">' + esc(s.icone) + "</div>" +
-        '<h3 class="mt-4 text-xl font-display font-bold">' + esc(s.nome) + "</h3>" +
-        '<p class="mt-1 text-ink/75 flex-1">' + esc(s.descricao) + "</p>" +
-        (s.preco ? '<p class="mt-4 font-bold text-brand text-lg">' + esc(s.preco) + "</p>" : "") +
-        '<a class="mt-4 inline-flex items-center gap-2 font-bold text-wa py-2" target="_blank" rel="noopener" href="' + esc(waUrl(msg)) + '">' +
-        '<span class="w-5 h-5">' + ICONS.whatsapp + "</span>" + esc(SITE.ctaServico) + "</a>" +
+        '<article class="product-card">' +
+        '<div class="product-photo"><img src="' + esc(s.foto || "") + '" alt="' + esc(s.nome + ": " + s.descricao) + '" loading="lazy" decoding="async"><span class="product-number" aria-hidden="true">' + esc(s.icone || "") + "</span></div>" +
+        '<div class="product-content"><h3>' + esc(s.nome) + "</h3>" +
+        '<p>' + esc(s.descricao) + "</p>" +
+        (s.preco ? '<span class="product-price">' + esc(s.preco) + "</span>" : "") +
+        '<a class="product-order" target="_blank" rel="noopener noreferrer" href="' + esc(waUrl(msg)) + '" aria-label="' + esc(SITE.ctaServico + ": " + s.nome) + '">' +
+        esc(SITE.ctaServico) + ' <span aria-hidden="true">→</span></a></div>' +
         "</article>"
       );
     })
@@ -188,6 +189,12 @@
         (a.quando ? " — " + esc(a.quando) : "") + "</figcaption></figure>"
     )
     .join("");
+  if (!SITE.avaliacoes.length) {
+    $("#avaliacoes-row").innerHTML =
+      '<article class="craft-note"><span class="craft-note-mark" aria-hidden="true">01</span><h3>Fermentação natural</h3><p>Pães feitos com tempo, cuidado e ingredientes selecionados — sem atalhos.</p></article>' +
+      '<article class="craft-note"><span class="craft-note-mark" aria-hidden="true">02</span><h3>Feito todos os dias</h3><p>Receitas artesanais e fornadas fresquinhas para acompanhar sua rotina.</p></article>' +
+      '<article class="craft-note"><span class="craft-note-mark" aria-hidden="true">03</span><h3>Um café sem pressa</h3><p>Seu cantinho no bairro para um café passado na hora e uma boa prosa.</p></article>';
+  }
 
   /* ---------- 10. Horários ---------- */
   const hoje = new Date().getDay();
@@ -213,7 +220,7 @@
     f.className = "w-full h-full min-h-[320px] md:min-h-[420px] border-0";
     mapa.appendChild(f);
   } else {
-    mapa.innerHTML = '<div class="ph w-full h-full min-h-[320px] md:min-h-[420px]"><div>Mapa do Google<small>Cole o link de "Incorporar um mapa" em mapsEmbed no config.js</small></div></div>';
+    mapa.innerHTML = '<div class="ph w-full h-full min-h-[320px] md:min-h-[420px]"><div class="ph-content"><span class="ph-eyebrow">UM PONTO DE ENCONTRO</span><strong class="ph-title">O bairro fica melhor com pão quentinho.</strong><span class="ph-note">Abra o mapa e planeje uma visita à padaria.</span></div></div>';
   }
 
   /* ---------- 12. Créditos ---------- */
