@@ -44,13 +44,35 @@
   </noscript>
 
   <!-- ============ TOPO ============ -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-black/5">
+  <header id="header" class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-black/5">
     <div class="mx-auto max-w-6xl flex items-center justify-between gap-3 px-4 h-16">
-      <a href="#topo" class="font-display font-extrabold text-lg truncate" data-bind="nome"></a>
-      <a data-link="wa" class="btn btn-wa btn-sm" target="_blank" rel="noopener">
-        <span data-icon="whatsapp"></span>Chamar
-      </a>
+      <a href="#topo" class="font-display font-extrabold text-lg truncate min-w-0" data-bind="nome"></a>
+
+      <!-- Menu do computador -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Principal">
+        <a href="#historia" class="nav-link">Sobre</a>
+        <a href="#servicos" class="nav-link">Serviços</a>
+        <a href="#avaliacoes" class="nav-link">Avaliações</a>
+        <a href="#local" class="nav-link">Localização</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-none">
+        <a data-link="wa" class="btn btn-wa btn-sm" target="_blank" rel="noopener">
+          <span data-icon="whatsapp"></span>Chamar
+        </a>
+        <button id="menu-btn" class="menu-btn md:hidden" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+          <span data-icon="menu"></span>
+        </button>
+      </div>
     </div>
+
+    <!-- Menu do celular -->
+    <nav id="menu-mobile" class="menu-mobile md:hidden" hidden aria-label="Menu">
+      <a href="#historia" class="menu-link">Sobre</a>
+      <a href="#servicos" class="menu-link">Serviços</a>
+      <a href="#avaliacoes" class="menu-link">Avaliações</a>
+      <a href="#local" class="menu-link">Localização</a>
+    </nav>
   </header>
 
   <main>

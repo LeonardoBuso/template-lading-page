@@ -15,6 +15,8 @@
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6.5V12l3.5 2"/></svg>',
     chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12Z"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1L12 2Z"/></svg>'
   };
   const stars = (n = 5) => '<span class="stars" role="img" aria-label="' + n + ' de 5 estrelas">' + ICONS.star.repeat(n) + "</span>";
@@ -228,4 +230,29 @@
   document.addEventListener("click", (e) => { if (!fab.contains(e.target)) setOpen(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { setOpen(false); btn.focus(); } });
   $$("a", panel).forEach((a) => a.addEventListener("click", () => setTimeout(() => setOpen(false), 150)));
+
+  /* ---------- 14. Menu do celular + link da seção atual ---------- */
+  const header = $("#header"), mBtn = $("#menu-btn"), mMenu = $("#menu-mobile");
+  const setMenu = (open) => {
+    mMenu.hidden = !open;
+    mBtn.setAttribute("aria-expanded", String(open));
+    mBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    mBtn.querySelector("[data-icon]").innerHTML = open ? ICONS.close : ICONS.menu;
+  };
+  mBtn.addEventListener("click", () => setMenu(mMenu.hidden));
+  $$("a", mMenu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("click", (e) => { if (!header.contains(e.target)) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
+  // Destaca no menu a seção que está na tela
+  if ("IntersectionObserver" in window) {
+    const links = $$('a[href^="#"]', header);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((l) => l.setAttribute("aria-current", String(l.getAttribute("href") === "#" + en.target.id)));
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    ["historia", "servicos", "avaliacoes", "local"].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  }
 })();
