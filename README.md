@@ -1,1 +1,1 @@
-# template-lading-page
+# Um exemplo de landing page para possíveis clientes
