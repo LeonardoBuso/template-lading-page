@@ -1,60 +1,44 @@
-/* ==========================================================
-   CONFIG.JS — ÚNICO ARQUIVO QUE VOCÊ EDITA PARA CADA CLIENTE
-   Troque os textos abaixo, coloque as fotos na mesma pasta
-   (hero.jpg, historia.jpg) e o site está pronto.
-   ========================================================== */
-
 const SITE = {
-  /* ---------- 1. IDENTIDADE ---------- */
-  nome: "Barbearia Modelo",
-  nicho: "Barbearia",              // usado no título do Google e nas mensagens
+  nome: "Pão & Prosa",
+  nicho: "Padaria artesanal",
   cidade: "São Paulo - SP",
-  slogan: "Corte de respeito, sem fila e sem enrolação.",
+  slogan: "Pão de verdade, café passado na hora e bons encontros todos os dias.",
 
-  /* ---------- 2. PRIMEIRA DOBRA (HERO) ---------- */
-  heroTitulo: "O corte que você quer, na hora marcada.",
-  heroSubtitulo: "Barba, cabelo e acabamento com quem entende. Agende em 1 minuto pelo WhatsApp.",
-  ctaPrincipal: "Agendar no WhatsApp",
-  fotoHero: "hero.jpg",             // foto real da fachada/equipe (vertical ou quadrada funciona melhor)
+  heroTitulo: "A vida fica melhor com pão quentinho.",
+  heroSubtitulo: "Fermentação natural, ingredientes de verdade e aquele cheirinho irresistível de pão saindo do forno. Seu novo lugar favorito no bairro.",
+  ctaPrincipal: "Peça pelo WhatsApp",
+  fotoHero: "hero.png",
 
-  /* ---------- 3. NOSSA HISTÓRIA ---------- */
-  historiaTitulo: "Começou com uma cadeira e muita vontade de atender bem",
+  historiaTitulo: "Feito com tempo. Servido com carinho.",
   historia: [
-    "Abrimos as portas em 2016, num ponto pequeno do bairro, com uma ideia simples: tratar cada cliente como se fosse o único do dia.",
-    "Hoje somos uma equipe de quatro profissionais, mas o combinado continua o mesmo: horário respeitado, material esterilizado e um acabamento que você nota no espelho."
+    "Na Pão & Prosa, cada fornada começa cedo e sem atalhos: farinha de qualidade, fermentação natural e o tempo que um pão de verdade merece.",
+    "Somos uma padaria de bairro feita para encontros sem pressa — com café passado na hora, receitas artesanais e sempre uma fornada fresquinha esperando por você."
   ],
   diferenciais: [
-    "Atendimento com hora marcada",
-    "Materiais esterilizados a cada cliente",
-    "Profissionais com mais de 8 anos de experiência"
+    "Pães de fermentação natural e longa maturação",
+    "Ingredientes selecionados, sem conservantes",
+    "Café especial passado na hora, todos os dias"
   ],
-  fotoHistoria: "historia.jpg",     // foto do dono ou da equipe
-  legendaFoto: "Carlos e equipe",   // aparece sobre a foto (deixe "" para esconder)
+  fotoHistoria: "historia.png",
+  legendaFoto: "Da nossa cozinha, com carinho",
 
-  /* ---------- 4. SERVIÇOS / PRODUTOS (3 a 6) ---------- */
-  servicosTitulo: "O que fazemos",
+  servicosTitulo: "Saindo do forno, direto para você.",
   servicos: [
-    { icone: "✂️", nome: "Corte masculino",   descricao: "Máquina ou tesoura, do clássico ao degradê.", preco: "R$ 45" },
-    { icone: "🧔", nome: "Barba completa",    descricao: "Toalha quente, navalha e hidratação.",         preco: "R$ 35" },
-    { icone: "💈", nome: "Corte + barba",     descricao: "O combo mais pedido, com desconto.",           preco: "R$ 70" },
-    { icone: "👦", nome: "Corte infantil",    descricao: "Paciência e capricho com os pequenos.",         preco: "R$ 35" },
-    { icone: "🎨", nome: "Pigmentação",       descricao: "Disfarça falhas e realça o desenho.",          preco: "A partir de R$ 40" },
-    { icone: "🧴", nome: "Hidratação capilar", descricao: "Cabelo forte e brilhante em 20 minutos.",     preco: "R$ 30" }
+    { icone: "01", nome: "Pão de fermentação natural", descricao: "Casca dourada, miolo macio e o sabor de um pão feito com cuidado.", foto: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85" },
+    { icone: "02", nome: "Croissant na manteiga", descricao: "Folhado à mão, douradinho por fora e irresistivelmente macio.", foto: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" },
+    { icone: "03", nome: "Bolo de vitrine", descricao: "Receitas de família, fatias generosas e cobertura feita aqui.", foto: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" },
+    { icone: "04", nome: "Pão de queijo", descricao: "Assado na hora, com queijo de verdade e o interior bem macio.", foto: "https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=900&q=85" },
+    { icone: "05", nome: "Café especial", descricao: "Grãos brasileiros, aroma marcante e café passado do seu jeito.", foto: "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=85" },
+    { icone: "06", nome: "Doces artesanais", descricao: "Pequenas fornadas de delícias feitas com ingredientes frescos.", foto: "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85" }
   ],
-  ctaServico: "Pedir pelo WhatsApp",  // texto do link em cada card
+  ctaServico: "Quero pedir",
 
-  /* ---------- 5. AVALIAÇÕES (use avaliações reais do Google) ---------- */
-  avaliacoesTitulo: "Quem vem, volta",
-  notaGoogle: "4,9",
-  totalAvaliacoes: 127,
-  linkAvaliacoes: "https://www.google.com/maps",  // link da ficha no Google (deixe "" para esconder)
-  avaliacoes: [
-    { nome: "Rafael M.",  quando: "há 2 semanas", texto: "Melhor barbearia da região. Cheguei no horário e já fui atendido, corte impecável." },
-    { nome: "João Pedro", quando: "há 1 mês",     texto: "Levo meu filho e eu mesmo. Os dois saem satisfeitos, ambiente limpo e atendimento nota 10." },
-    { nome: "Lucas S.",   quando: "há 3 meses",   texto: "Agendei pelo WhatsApp em um minuto. Barba perfeita, preço justo. Já virei cliente fixo." }
-  ],
+  avaliacoesTitulo: "O carinho aparece em cada fornada.",
+  notaGoogle: "",
+  totalAvaliacoes: 0,
+  linkAvaliacoes: "",
+  avaliacoes: [],
 
-  /* ---------- 6. LOCALIZAÇÃO E HORÁRIOS ---------- */
   endereco: {
     rua: "Rua das Palmeiras, 123",
     bairro: "Centro",
@@ -62,37 +46,31 @@ const SITE = {
     cep: "01000-000"
   },
   mapsLink: "https://www.google.com/maps/search/?api=1&query=Rua+das+Palmeiras+123+Sao+Paulo",
-  // No Google Maps: Compartilhar > Incorporar um mapa > copie SÓ o valor do src="..."
   mapsEmbed: "",
-
-  // Sempre 7 itens, começando no DOMINGO. Use abre/fecha null para "Fechado".
   horarios: [
-    { dia: "Domingo", abre: null,    fecha: null },
-    { dia: "Segunda", abre: "09:00", fecha: "19:00" },
-    { dia: "Terça",   abre: "09:00", fecha: "19:00" },
-    { dia: "Quarta",  abre: "09:00", fecha: "19:00" },
-    { dia: "Quinta",  abre: "09:00", fecha: "19:00" },
-    { dia: "Sexta",   abre: "09:00", fecha: "20:00" },
-    { dia: "Sábado",  abre: "08:00", fecha: "17:00" }
+    { dia: "Domingo", abre: "08:00", fecha: "13:00" },
+    { dia: "Segunda", abre: "07:00", fecha: "19:00" },
+    { dia: "Terça", abre: "07:00", fecha: "19:00" },
+    { dia: "Quarta", abre: "07:00", fecha: "19:00" },
+    { dia: "Quinta", abre: "07:00", fecha: "19:00" },
+    { dia: "Sexta", abre: "07:00", fecha: "19:00" },
+    { dia: "Sábado", abre: "08:00", fecha: "16:00" }
   ],
 
-  /* ---------- 7. CONTATO ---------- */
-  whatsapp: "5511999999999",        // só números, com 55 + DDD (ex.: 5511987654321)
-  mensagemWhatsapp: "Olá! Vi o site da Barbearia Modelo e gostaria de agendar um horário.",
+  whatsapp: "5511999999999",
+  mensagemWhatsapp: "Olá! Vim pelo site da Pão & Prosa e gostaria de conhecer o cardápio.",
   email: "contato@seudominio.com.br",
-  assuntoEmail: "Agendamento - pedido pelo site",
-  corpoEmail: "Olá! Gostaria de agendar um horário.\n\nNome:\nServiço:\nMelhor dia e horário:\n",
-  instagram: "",                    // ex.: "https://instagram.com/barbeariamodelo" ("" esconde)
+  assuntoEmail: "Um oi para a Pão & Prosa",
+  corpoEmail: "Olá! Gostaria de saber mais sobre a padaria.\n",
+  instagram: "",
 
-  /* ---------- 8. VISUAL (cores em hexadecimal) ---------- */
   cores: {
-    principal: "#0E7C66",   // destaques, ícones
-    escura:    "#10231F",   // hero, rodapé, textos
-    destaque:  "#F2B134",   // estrelas e selo "aberto agora"
-    fundoClaro:"#F5F8F7",   // fundo das seções alternadas
-    whatsapp:  "#12803F"    // botão do WhatsApp (mantenha escuro para contraste do texto branco)
+    principal: "#a55235",
+    escura: "#34251f",
+    destaque: "#d9a64e",
+    fundoClaro: "#f8f2e9",
+    whatsapp: "#28764a"
   },
 
-  /* ---------- 9. RODAPÉ ---------- */
-  creditos: ""                      // ex.: "Site por Seu Nome" ("" esconde)
+  creditos: ""
 };
